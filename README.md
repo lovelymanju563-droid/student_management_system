@@ -66,11 +66,15 @@ Choose **one** of these options:
    - Set `FIREBASE_SERVICE_ACCOUNT_PATH=./serviceAccountKey.json` and `FIREBASE_PROJECT_ID=your-project-id`.
 2. **Inline JSON (Recommended for deployment)**:
    - Set `FIREBASE_SERVICE_ACCOUNT_JSON` to the minified service account JSON string.
-3. **Local Firebase Emulator**:
+3. **Individual Env Vars (Alternative for Render / Railway / Vercel)**:
+   - Set `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY`.
+4. **Local Firebase Emulator**:
    - Uncomment `FIRESTORE_EMULATOR_HOST=127.0.0.1:8080`, set `FIREBASE_PROJECT_ID=demo-student-mgmt`, and run:
      ```bash
      npx -y firebase-tools@latest emulators:start --only firestore
      ```
+
+> **Note:** In `development` mode, if no Firebase credentials or emulator are configured yet, the server logs a warning and starts with an in-memory store so you can test the API immediately. In `production` (`NODE_ENV=production`), Firebase credentials and JWT secrets are strictly required.
 
 ### 3. Run the Server
 ```bash

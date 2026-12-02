@@ -29,11 +29,25 @@ async function createAdminAndToken() {
   return res.body.data;
 }
 
-test('GET /api/health returns service status', async () => {
-  const res = await request(app).get('/api/health');
+test('GET /api/health returns service status and database mode', async () => {
+  const res = await request(app)
+    .get('/api/health')
+    .set('X-Forwarded-For', '203.0.113.10');
   assert.equal(res.status, 200);
   assert.equal(res.body.success, true);
   assert.equal(res.body.status, 'ok');
+  assert.equal(res.body.database, 'in-memory');
+});
+
+test('Auth rate-limiter accepts X-Forwarded-For header behind reverse proxy', async () => {
+  const res = await request(app)
+    .post('/api/auth/login')
+    .set('X-Forwarded-For', '203.0.113.42')
+    .send({
+      email: 'nonexistent@school.edu',
+      password: 'Password123!',
+    });
+  assert.equal(res.status, 401);
 });
 
 test('Auth lifecycle: register, login, refresh token rotation, logout, and me', async () => {

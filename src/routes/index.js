@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { getDbMode } from '../config/firebase.js';
 import authRoutes from './auth.routes.js';
 import userRoutes from './user.routes.js';
 import studentRoutes from './student.routes.js';
@@ -13,6 +14,7 @@ router.get('/health', (_req, res) => {
     success: true,
     status: 'ok',
     service: 'student-management-backend',
+    database: getDbMode(),
     timestamp: new Date().toISOString(),
   });
 });

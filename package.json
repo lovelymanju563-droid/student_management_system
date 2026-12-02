@@ -4,6 +4,9 @@
   "description": "Complete Student Management System backend with Node.js, Express.js, JWT authentication, and Firebase Firestore",
   "main": "src/server.js",
   "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
